@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="الموقع الشخصي لريناد محمد — إدارة أعمال، اهتمام بالتجارة الإلكترونية وتطوير الأعمال، ومختارات من الأعمال التصميمية." />
+    <meta name="description" content="الموقع الشخصي لريناد محمد — إدارة أعمال وصاحبة مشاريع ناشئة، باهتمام بالتجارة الإلكترونية وتطوير الأعمال." />
     <link rel="icon" href="data:," />
     <title>Renad Mohammed — Business Administration</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -221,6 +221,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: 0.55rem;
         min-height: 3rem;
         padding: 0.65rem 1.9rem;
         border: 1px solid var(--ink);
@@ -229,6 +230,40 @@
         font-weight: 500;
         transition: background 0.2s ease, color 0.2s ease;
       }
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .hero-email {
+        margin: 1.5rem 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem 0.6rem;
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .hero-email a {
+        font-family: var(--serif);
+        font-size: 1.12rem;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--ink);
+        padding-bottom: 0.1rem;
+        min-height: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+        transition: opacity 0.2s ease;
+        word-break: break-all;
+      }
+      .hero-email a:hover { opacity: 0.65; }
       .btn-solid { background: var(--btn-bg); color: var(--btn-ink); }
       .btn-solid:hover { background: transparent; color: var(--ink); }
       .btn-ghost { background: transparent; color: var(--ink); }
@@ -303,7 +338,13 @@
       .interest h3 { margin: 0; font-size: 1.35rem; font-weight: 600; }
       .interest p { margin: 0; color: var(--muted); }
 
-      /* ---------- works ---------- */
+      /* ---------- projects ---------- */
+      .projects-intro {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 38rem;
+        margin: -1rem 0 clamp(1.8rem, 5vw, 2.8rem);
+      }
       .works-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -377,14 +418,10 @@
         line-height: 1.25;
         margin: 0;
       }
-      .v-matcha .brand-sub {
-        font-family: var(--serif);
-        text-transform: uppercase;
-        letter-spacing: 0.5em;
-        text-indent: 0.5em;
-        font-size: 0.72rem;
+      .v-matcha .brand-sub-ar {
+        font-size: 1rem;
         margin: 0.9rem 0 0;
-        opacity: 0.85;
+        opacity: 0.9;
       }
       .v-matcha .leaf-line {
         width: 44px; height: 1px;
@@ -446,21 +483,6 @@
         background: var(--card-ink);
         transform: rotate(45deg);
         margin: 1.2rem auto 0;
-      }
-
-      /* Interior poster */
-      .v-interior { background: var(--panel); color: var(--panel-ink); }
-      .v-interior svg { width: min(230px, 62%); height: auto; }
-      .v-interior svg path, .v-interior svg circle, .v-interior svg line {
-        stroke: var(--panel-ink); fill: none; stroke-width: 1.4;
-      }
-      .v-interior .poster-word {
-        font-family: var(--serif);
-        text-transform: uppercase;
-        letter-spacing: 0.48em;
-        text-indent: 0.48em;
-        font-size: 0.78rem;
-        margin: 1rem 0 0;
       }
 
       /* ---------- contact ---------- */
@@ -544,7 +566,7 @@
         <nav aria-label="أقسام الموقع">
           <a href="#about">نبذة</a>
           <a href="#interests">اهتمامات</a>
-          <a href="#works">أعمال</a>
+          <a href="#projects">مشاريعي</a>
           <a href="#contact">تواصل</a>
         </nav>
       </div>
@@ -576,13 +598,13 @@
             <div class="divider" aria-hidden="true"><span></span></div>
 
             <p class="hero-intro">
-              أهتم بـ<strong>التجارة الإلكترونية</strong> و<strong>تطوير الأعمال</strong>،
-              وأعرض هنا مختارات من أعمالي في الهوية والتصميم.
+              صاحبة <strong>مشاريع ناشئة</strong> باهتمام بالتجارة الإلكترونية
+              وتطوير الأعمال — وهنا أعرض مشاريعي التي أمتلكها وأطوّرها.
             </p>
             <p class="hero-place">الدمام، المملكة العربية السعودية</p>
 
             <div class="hero-actions">
-              <a class="btn btn-solid" href="#works">استعراض الأعمال</a>
+              <a class="btn btn-solid" href="#projects">استعراض مشاريعي</a>
               <a class="btn btn-ghost" href="mailto:Drenad22@gmail.com">تواصل عبر البريد</a>
             </div>
           </div>
@@ -599,20 +621,21 @@
           </div>
           <div class="about-grid">
             <p class="about-lead">
-              إدارة أعمال بروحٍ <strong>تصميمية</strong> — أؤمن أن الحضور المهني
-              الأنيق يبدأ من هوية واضحة وتفاصيل مدروسة.
+              إدارة أعمال بروحٍ <strong>ريادية</strong> — أبني مشاريع ناشئة
+              وأطوّرها من الفكرة إلى الحضور.
             </p>
             <div>
               <div class="about-body">
                 <p>
-                  أنا ريناد محمد، مجالي إدارة الأعمال ومقيمة في الدمام.
-                  يدور اهتمامي المهني حول التجارة الإلكترونية وتطوير الأعمال،
-                  وكيف تتحول الأفكار إلى حضورٍ رقمي متكامل.
+                  أنا ريناد محمد، مجالي إدارة الأعمال ومقيمة في الدمام،
+                  وصاحبة مشاريع ناشئة أمتلكها وأعمل على تطويرها. يدور اهتمامي
+                  المهني حول التجارة الإلكترونية وتطوير الأعمال، وكيف تتحول
+                  الأفكار إلى مشاريع ذات حضورٍ متكامل.
                 </p>
                 <p>
-                  وإلى جانب ذلك، أعمل على تصاميم هوية ومطبوعات — من بطاقات العمل
-                  وكتب الهوية إلى الشعارات والشهادات — بأسلوب بسيط يوازن بين
-                  الوضوح والأناقة.
+                  الهويات التي ترونها في هذا الموقع هي هويات مشاريعي نفسها —
+                  من علامة الماتشا إلى «علم ونور» و«برنامج عطاء» — أبنيها
+                  كجزء من بناء كل مشروع وحضوره.
                 </p>
               </div>
               <dl class="facts">
@@ -623,6 +646,10 @@
                 <div class="fact">
                   <dt>المجال</dt>
                   <dd class="ltr">Business Administration</dd>
+                </div>
+                <div class="fact">
+                  <dt>الدور</dt>
+                  <dd>صاحبة مشاريع ناشئة</dd>
                 </div>
                 <div class="fact">
                   <dt>الموقع</dt>
@@ -651,24 +678,28 @@
             <div class="interest">
               <span class="n ltr">ii.</span>
               <h3>تطوير الأعمال</h3>
-              <p>إدارة الأعمال وتطويرها، واستراتيجيات المبيعات، وتحويل الأفكار إلى مشاريع قابلة للنمو.</p>
+              <p>إدارة مشاريعي الناشئة وتطويرها، واستراتيجيات المبيعات، وتحويل الأفكار إلى مشاريع قابلة للنمو.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- works -->
-      <section id="works">
+      <!-- projects -->
+      <section id="projects">
         <div class="wrap reveal">
           <div class="sec-head">
             <span class="sec-num ltr">03</span>
-            <h2>أعمال مختارة</h2>
+            <h2>مشاريعي الناشئة</h2>
             <span class="rule" aria-hidden="true"></span>
           </div>
+          <p class="projects-intro">
+            مشاريع أمتلكها وأطوّرها؛ والهويات المعروضة هنا هي هويات هذه
+            المشاريع وحضورها.
+          </p>
 
           <div class="works-grid">
             <figure class="work feature">
-              <div class="work-visual v-rcard" role="img" aria-label="بطاقة عمل R بالأبيض والأسود">
+              <div class="work-visual v-rcard" role="img" aria-label="هوية R الشخصية بالأبيض والأسود">
                 <div class="inner-frame">
                   <span class="d t" aria-hidden="true"></span>
                   <span class="d b" aria-hidden="true"></span>
@@ -686,31 +717,31 @@
                 </div>
               </div>
               <figcaption>
-                <span class="work-tag">هوية شخصية</span>
-                <h3>بطاقة عمل <span class="en ltr">R</span></h3>
-                <p>هوية شخصية بالأبيض والأسود: حرف R كبير بوصفه علامة، وكلمة RENAD منحنية حوله داخل إطار رفيع بمعيّنات سوداء صغيرة.</p>
+                <span class="work-tag">هويتي الشخصية</span>
+                <h3>هوية <span class="en ltr">R</span> الشخصية</h3>
+                <p>الهوية التي تحمل اسمي وحضوري المهني كصاحبة مشاريع: حرف R كبير بوصفه علامة، وكلمة RENAD منحنية حوله داخل إطار رفيع بمعيّنات سوداء صغيرة، بالأبيض والأسود.</p>
               </figcaption>
             </figure>
 
             <figure class="work">
-              <div class="work-visual v-matcha" role="img" aria-label="غلاف كتاب هوية Lucky Matcha بالأخضر الداكن والذهبي">
+              <div class="work-visual v-matcha" role="img" aria-label="هوية Lucky Matcha بالأخضر الداكن والذهبي">
                 <div class="inner-frame">
                   <div>
                     <p class="brand-en ltr">LUCKY<br />MATCHA</p>
                     <div class="leaf-line" aria-hidden="true"></div>
-                    <p class="brand-sub ltr">Brand Book</p>
+                    <p class="brand-sub-ar">علامة ماتشا</p>
                   </div>
                 </div>
               </div>
               <figcaption>
-                <span class="work-tag">هوية علامة</span>
-                <h3><span class="en ltr">Lucky Matcha</span> — كتاب الهوية</h3>
-                <p>كتاب هوية لعلامة ماتشا، بغلاف أخضر داكن وتفاصيل ذهبية تمنحه حضوراً فاخراً.</p>
+                <span class="work-tag">مشروع ناشئ</span>
+                <h3><span class="en ltr">Lucky Matcha</span></h3>
+                <p>أحد مشاريعي الناشئة: علامة ماتشا بهوية خضراء داكنة وتفاصيل ذهبية، أطوّرها من الفكرة إلى الحضور.</p>
               </figcaption>
             </figure>
 
             <figure class="work">
-              <div class="work-visual v-elm" role="img" aria-label="شعار علم ونور">
+              <div class="work-visual v-elm" role="img" aria-label="هوية علم ونور">
                 <div>
                   <svg viewBox="0 0 120 44" aria-hidden="true">
                     <path d="M60 10 C48 2, 32 2, 16 8 L16 36 C32 30, 48 30, 60 38 C72 30, 88 30, 104 36 L104 8 C88 2, 72 2, 60 10 Z" />
@@ -720,14 +751,32 @@
                 </div>
               </div>
               <figcaption>
-                <span class="work-tag">شعار</span>
+                <span class="work-tag">مشروع ناشئ</span>
                 <h3>علم ونور</h3>
-                <p>شعار بهوية تعليمية خفيفة، بخطوط رفيعة وفكرة تجمع بين المعرفة والإشراق.</p>
+                <p>أحد مشاريعي الناشئة، بهوية تحمل اسم «علم ونور» وفكرة تجمع بين المعرفة والإشراق.</p>
               </figcaption>
             </figure>
 
             <figure class="work">
-              <div class="work-visual v-cert" role="img" aria-label="تصميم شهادة شكر وتقدير">
+              <div class="work-visual v-elm" role="img" aria-label="هوية برنامج عطاء">
+                <div>
+                  <svg viewBox="0 0 120 72" aria-hidden="true">
+                    <path d="M25 66 L25 38 A35 35 0 0 1 95 38 L95 66" />
+                    <path d="M60 26 L69 38 L60 50 L51 38 Z" style="fill: var(--panel-ink); stroke: none;" />
+                    <line x1="12" y1="66" x2="108" y2="66" />
+                  </svg>
+                  <p class="elm-word">برنامج عطاء</p>
+                </div>
+              </div>
+              <figcaption>
+                <span class="work-tag">مشروع ناشئ</span>
+                <h3>برنامج عطاء</h3>
+                <p>برنامج من مشاريعي الناشئة التي أمتلكها وأطوّرها، بهوية تحمل اسم «برنامج عطاء».</p>
+              </figcaption>
+            </figure>
+
+            <figure class="work">
+              <div class="work-visual v-cert" role="img" aria-label="شهادة شكر وتقدير">
                 <div class="inner-frame">
                   <div>
                     <p class="cert-title">شهادة شكر وتقدير</p>
@@ -739,28 +788,9 @@
                 </div>
               </div>
               <figcaption>
-                <span class="work-tag">مطبوعات رسمية</span>
+                <span class="work-tag">من مواد مشاريعي</span>
                 <h3>شهادة شكر وتقدير</h3>
-                <p>تصميم شهادة رسمية نظيفة ومتوازنة، بإطار مزدوج وتوزيع هادئ للعناصر.</p>
-              </figcaption>
-            </figure>
-
-            <figure class="work">
-              <div class="work-visual v-interior" role="img" aria-label="ملصق تصميم داخلي بخطوط معمارية">
-                <div>
-                  <svg viewBox="0 0 230 170" aria-hidden="true">
-                    <path d="M55 160 L55 80 A60 60 0 0 1 175 80 L175 160" />
-                    <path d="M82 160 L82 92 A33 33 0 0 1 148 92 L148 160" />
-                    <circle cx="115" cy="70" r="14" />
-                    <line x1="25" y1="160" x2="205" y2="160" />
-                  </svg>
-                  <p class="poster-word ltr">Interior</p>
-                </div>
-              </div>
-              <figcaption>
-                <span class="work-tag">ملصق</span>
-                <h3>ملصق تصميم داخلي</h3>
-                <p>ملصق أنيق ومقروء للتصميم الداخلي، يعتمد على الخطوط المعمارية والمساحة البيضاء.</p>
+                <p>شهادة تقدير ضمن المواد الرسمية المرتبطة بمشاريعي، بإطار مزدوج وتوزيع هادئ للعناصر.</p>
               </figcaption>
             </figure>
           </div>
@@ -775,7 +805,7 @@
             <h2>تواصل</h2>
             <span class="rule" aria-hidden="true"></span>
           </div>
-          <p class="contact-lead">يسعدني التواصل حول <strong>الأعمال والتصميم</strong> — راسليني على البريد:</p>
+          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد:</p>
           <a class="email-link ltr" href="mailto:Drenad22@gmail.com">Drenad22@gmail.com</a>
           <div class="contact-actions">
             <a class="btn btn-solid" href="mailto:Drenad22@gmail.com">إرسال رسالة</a>
@@ -789,7 +819,7 @@
     <footer>
       <div class="wrap footer-in">
         <span class="en ltr">© <span id="year">2026</span> Renad Mohammed — Business Administration</span>
-        <span>معاينة أولى للموقع — لم تُربط بعد بنطاق <span class="ltr">renad.pro</span></span>
+        <span>صاحبة مشاريع ناشئة — <span class="ltr">renad.pro</span></span>
       </div>
     </footer>
 
