@@ -350,6 +350,11 @@
       }
       .work { margin: 0; }
       .work.feature { grid-column: 1 / -1; }
+      .works-grid .work:not(.feature) {
+        grid-column: 1 / -1;
+        width: min(560px, 100%);
+        margin-inline: auto;
+      }
       .work-visual {
         position: relative;
         aspect-ratio: 4 / 3;
@@ -416,41 +421,6 @@
       }
       .v-elm svg { width: 120px; height: auto; margin: 0 auto 0.4rem; display: block; }
       .v-elm svg path, .v-elm svg line { stroke: var(--panel-ink); fill: none; stroke-width: 1.4; }
-
-      /* Certificate */
-      .v-cert { background: var(--card-bg); color: var(--card-ink); }
-      .v-cert .inner-frame {
-        position: absolute;
-        inset: 14px;
-        border: 1px solid var(--card-ink);
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-      }
-      .v-cert .inner-frame::before {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border: 1px solid #d9d6cf;
-      }
-      .v-cert .cert-title {
-        font-family: var(--amiri);
-        font-size: clamp(1.6rem, 5vw, 2.2rem);
-        font-weight: 700;
-        margin: 0;
-        line-height: 1.5;
-      }
-      .v-cert .cert-lines { margin-top: 1.1rem; display: grid; gap: 0.65rem; justify-items: center; }
-      .v-cert .cert-lines span { display: block; height: 1px; background: #cfccc4; }
-      .v-cert .cert-lines span:nth-child(1) { width: 150px; }
-      .v-cert .cert-lines span:nth-child(2) { width: 210px; }
-      .v-cert .cert-lines span:nth-child(3) { width: 120px; }
-      .v-cert .cert-seal {
-        width: 9px; height: 9px;
-        background: var(--card-ink);
-        transform: rotate(45deg);
-        margin: 1.2rem auto 0;
-      }
 
       /* ---------- contact ---------- */
       .contact { text-align: center; }
@@ -706,25 +676,6 @@
                 <span class="work-tag">مشروع ناشئ — هذه السنة <span class="yr ltr">2026</span></span>
                 <h3>برنامج عطاء</h3>
                 <p>أحدث مشاريعي الناشئة، جاء هذه السنة 2026، وهو برنامج أمتلكه وأطوّره بهوية تحمل اسم «برنامج عطاء».</p>
-              </figcaption>
-            </figure>
-
-            <figure class="work">
-              <div class="work-visual v-cert" role="img" aria-label="شهادة شكر وتقدير">
-                <div class="inner-frame">
-                  <div>
-                    <p class="cert-title">شهادة شكر وتقدير</p>
-                    <div class="cert-lines" aria-hidden="true">
-                      <span></span><span></span><span></span>
-                    </div>
-                    <div class="cert-seal" aria-hidden="true"></div>
-                  </div>
-                </div>
-              </div>
-              <figcaption>
-                <span class="work-tag">من مواد مشاريعي</span>
-                <h3>شهادة شكر وتقدير</h3>
-                <p>شهادة تقدير ضمن المواد الرسمية المرتبطة بمشاريعي، بإطار مزدوج وتوزيع هادئ للعناصر.</p>
               </figcaption>
             </figure>
           </div>
