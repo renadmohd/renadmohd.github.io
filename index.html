@@ -238,30 +238,6 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .hero-email {
-        margin: 1.5rem 0 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 0.35rem 0.6rem;
-        color: var(--muted);
-        font-size: 0.98rem;
-      }
-      .hero-email a {
-        font-family: var(--serif);
-        font-size: 1.12rem;
-        color: var(--ink);
-        text-decoration: none;
-        border-bottom: 1px solid var(--ink);
-        padding-bottom: 0.1rem;
-        min-height: 2.75rem;
-        display: inline-flex;
-        align-items: center;
-        transition: opacity 0.2s ease;
-        word-break: break-all;
-      }
-      .hero-email a:hover { opacity: 0.65; }
       .btn-solid { background: var(--btn-bg); color: var(--btn-ink); }
       .btn-solid:hover { background: transparent; color: var(--ink); }
       .btn-ghost { background: transparent; color: var(--ink); }
@@ -445,8 +421,6 @@
         word-break: break-all;
       }
       .email-link:hover { opacity: 0.65; }
-      .contact-phone { margin: 0.8rem 0 0; }
-      .phone-link { font-size: clamp(1.2rem, 4.8vw, 1.8rem); }
       .contact-actions {
         display: flex;
         flex-wrap: wrap;
@@ -546,10 +520,6 @@
               <a class="btn btn-solid" href="#projects">استعراض مشاريعي</a>
               <a class="btn btn-ghost" href="mailto:Drenad22@gmail.com">تواصل عبر البريد</a>
             </div>
-            <p class="hero-email">
-              <span>الجوال</span>
-              <a class="ltr" href="tel:+966500131987">+966 500131987</a>
-            </p>
           </div>
         </div>
       </div>
@@ -696,16 +666,11 @@
             <h2>تواصل</h2>
             <span class="rule" aria-hidden="true"></span>
           </div>
-          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد أو اتصلي بي:</p>
+          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد:</p>
           <a class="email-link ltr" href="mailto:Drenad22@gmail.com">Drenad22@gmail.com</a>
-          <p class="contact-phone">
-            <a class="email-link phone-link ltr" href="tel:+966500131987">+966 500131987</a>
-          </p>
           <div class="contact-actions">
             <a class="btn btn-solid" href="mailto:Drenad22@gmail.com">إرسال رسالة</a>
-            <a class="btn btn-ghost" href="tel:+966500131987">اتصال</a>
             <button class="copy-btn" id="copy-email" type="button">نسخ البريد</button>
-            <button class="copy-btn" id="copy-phone" type="button">نسخ الرقم</button>
           </div>
           <p class="contact-place">الدمام، المملكة العربية السعودية</p>
         </div>
@@ -748,7 +713,6 @@
           });
         }
         setupCopy("copy-email", "Drenad22@gmail.com", "نسخ البريد");
-        setupCopy("copy-phone", "+966500131987", "نسخ الرقم");
       })();
     </script>
   </body>
