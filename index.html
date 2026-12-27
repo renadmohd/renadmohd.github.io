@@ -445,6 +445,8 @@
         word-break: break-all;
       }
       .email-link:hover { opacity: 0.65; }
+      .contact-phone { margin: 0.8rem 0 0; }
+      .phone-link { font-size: clamp(1.2rem, 4.8vw, 1.8rem); }
       .contact-actions {
         display: flex;
         flex-wrap: wrap;
@@ -544,6 +546,10 @@
               <a class="btn btn-solid" href="#projects">استعراض مشاريعي</a>
               <a class="btn btn-ghost" href="mailto:Drenad22@gmail.com">تواصل عبر البريد</a>
             </div>
+            <p class="hero-email">
+              <span>الجوال</span>
+              <a class="ltr" href="tel:+966500131987">+966 500131987</a>
+            </p>
           </div>
         </div>
       </div>
@@ -690,11 +696,16 @@
             <h2>تواصل</h2>
             <span class="rule" aria-hidden="true"></span>
           </div>
-          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد:</p>
+          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد أو اتصلي بي:</p>
           <a class="email-link ltr" href="mailto:Drenad22@gmail.com">Drenad22@gmail.com</a>
+          <p class="contact-phone">
+            <a class="email-link phone-link ltr" href="tel:+966500131987">+966 500131987</a>
+          </p>
           <div class="contact-actions">
             <a class="btn btn-solid" href="mailto:Drenad22@gmail.com">إرسال رسالة</a>
+            <a class="btn btn-ghost" href="tel:+966500131987">اتصال</a>
             <button class="copy-btn" id="copy-email" type="button">نسخ البريد</button>
+            <button class="copy-btn" id="copy-phone" type="button">نسخ الرقم</button>
           </div>
           <p class="contact-place">الدمام، المملكة العربية السعودية</p>
         </div>
@@ -712,29 +723,32 @@
       (function () {
         document.getElementById("year").textContent = String(new Date().getFullYear());
 
-        var copyBtn = document.getElementById("copy-email");
-        copyBtn.addEventListener("click", function () {
-          var email = "Drenad22@gmail.com";
-          function done() {
-            copyBtn.textContent = "تم النسخ ✓";
-            setTimeout(function () { copyBtn.textContent = "نسخ البريد"; }, 2200);
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).then(done, function () { fallback(); });
-          } else {
-            fallback();
-          }
-          function fallback() {
-            var ta = document.createElement("textarea");
-            ta.value = email;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
-            document.body.removeChild(ta);
-          }
-        });
+        function setupCopy(id, value, label) {
+          var copyBtn = document.getElementById(id);
+          copyBtn.addEventListener("click", function () {
+            function done() {
+              copyBtn.textContent = "تم النسخ ✓";
+              setTimeout(function () { copyBtn.textContent = label; }, 2200);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(value).then(done, function () { fallback(); });
+            } else {
+              fallback();
+            }
+            function fallback() {
+              var ta = document.createElement("textarea");
+              ta.value = value;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
+              document.body.removeChild(ta);
+            }
+          });
+        }
+        setupCopy("copy-email", "Drenad22@gmail.com", "نسخ البريد");
+        setupCopy("copy-phone", "+966500131987", "نسخ الرقم");
       })();
     </script>
   </body>
