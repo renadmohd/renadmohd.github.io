@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -21,15 +21,12 @@
         --muted: #5f5f5f;
         --faint: #8a8a8a;
         --line: #dedbd4;
-        --panel: #f5f4f1;
-        --panel-ink: #121212;
         --btn-bg: #121212;
         --btn-ink: #ffffff;
         --card-bg: #ffffff;
         --card-ink: #121212;
         --serif: "Playfair Display", "Times New Roman", serif;
         --arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-        --amiri: "Amiri", serif;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -38,8 +35,6 @@
           --muted: #b3b0a8;
           --faint: #8d8a83;
           --line: #2c2c2a;
-          --panel: #171716;
-          --panel-ink: #f2f0ea;
           --btn-bg: #f2f0ea;
           --btn-ink: #121212;
         }
@@ -313,12 +308,6 @@
       .interest p { margin: 0; color: var(--muted); }
 
       /* ---------- projects ---------- */
-      .projects-intro {
-        color: var(--muted);
-        font-size: 1.05rem;
-        max-width: 38rem;
-        margin: -1rem 0 clamp(1.8rem, 5vw, 2.8rem);
-      }
       .works-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -326,11 +315,6 @@
       }
       .work { margin: 0; }
       .work.feature { grid-column: 1 / -1; }
-      .works-grid .work:not(.feature) {
-        grid-column: 1 / -1;
-        width: min(560px, 100%);
-        margin-inline: auto;
-      }
       .work-visual {
         position: relative;
         aspect-ratio: 4 / 3;
@@ -349,12 +333,6 @@
         font-size: 0.82rem;
         color: var(--faint);
         letter-spacing: 0.06em;
-      }
-      .work-tag .yr {
-        font-family: var(--serif);
-        font-size: 1.05rem;
-        color: var(--ink);
-        letter-spacing: 0.05em;
       }
 
       /* R card visual — always the card's own black on white */
@@ -385,18 +363,6 @@
       .v-rcard svg { width: min(240px, 46%); height: auto; }
       .v-rcard .mark-r { font-family: var(--serif); font-size: 148px; font-weight: 500; fill: var(--card-ink); }
       .v-rcard .mark-curved { font-family: var(--serif); font-size: 19px; letter-spacing: 7px; fill: var(--card-ink); }
-
-      /* Arabic wordmark visual (برنامج عطاء) */
-      .v-elm { background: var(--panel); color: var(--panel-ink); }
-      .v-elm .elm-word {
-        font-family: var(--amiri);
-        font-size: clamp(2.6rem, 8vw, 3.8rem);
-        font-weight: 700;
-        line-height: 1.4;
-        margin: 0;
-      }
-      .v-elm svg { width: 120px; height: auto; margin: 0 auto 0.4rem; display: block; }
-      .v-elm svg path, .v-elm svg line { stroke: var(--panel-ink); fill: none; stroke-width: 1.4; }
 
       /* ---------- contact ---------- */
       .contact { text-align: center; }
@@ -479,7 +445,7 @@
         <nav aria-label="أقسام الموقع">
           <a href="#about">نبذة</a>
           <a href="#interests">اهتمامات</a>
-          <a href="#projects">مشاريعي</a>
+          <a href="#identity">هويتي</a>
           <a href="#contact">تواصل</a>
         </nav>
       </div>
@@ -512,12 +478,12 @@
 
             <p class="hero-intro">
               صاحبة <strong>مشاريع ناشئة</strong> باهتمام بالتجارة الإلكترونية
-              وتطوير الأعمال — وهنا أعرض مشاريعي التي أمتلكها وأطوّرها.
+              وتطوير الأعمال — وهذا موقعي الشخصي وحضوري المهني.
             </p>
             <p class="hero-place">الدمام، المملكة العربية السعودية</p>
 
             <div class="hero-actions">
-              <a class="btn btn-solid" href="#projects">استعراض مشاريعي</a>
+              <a class="btn btn-solid" href="#identity">استعراض هويتي</a>
               <a class="btn btn-ghost" href="mailto:Drenad22@gmail.com">تواصل عبر البريد</a>
             </div>
           </div>
@@ -546,9 +512,8 @@
                   الأفكار إلى مشاريع ذات حضورٍ متكامل.
                 </p>
                 <p>
-                  الهويات التي ترونها في هذا الموقع هي هويات مشاريعي نفسها —
-                  ومنها «برنامج عطاء» — أبنيها
-                  كجزء من بناء كل مشروع وحضوره.
+                  الهوية المعروضة في هذا الموقع هي هويتي الشخصية «R»، تحمل
+                  اسمي وحضوري المهني كصاحبة مشاريع.
                 </p>
               </div>
               <dl class="facts">
@@ -597,20 +562,14 @@
         </div>
       </section>
 
-      <!-- projects -->
-      <section id="projects">
+      <!-- identity -->
+      <section id="identity">
         <div class="wrap reveal">
           <div class="sec-head">
             <span class="sec-num ltr">03</span>
-            <h2>مشاريعي الناشئة</h2>
+            <h2>هويتي الشخصية</h2>
             <span class="rule" aria-hidden="true"></span>
           </div>
-          <p class="projects-intro">
-            مشاريع أمتلكها وأطوّرها؛ والهويات المعروضة هنا هي هويات هذه
-            المشاريع وحضورها، ومنها «برنامج عطاء» الذي جاء هذه السنة
-            2026.
-          </p>
-
           <div class="works-grid">
             <figure class="work feature">
               <div class="work-visual v-rcard" role="img" aria-label="هوية R الشخصية بالأبيض والأسود">
@@ -637,23 +596,6 @@
               </figcaption>
             </figure>
 
-            <figure class="work">
-              <div class="work-visual v-elm" role="img" aria-label="هوية برنامج عطاء">
-                <div>
-                  <svg viewBox="0 0 120 72" aria-hidden="true">
-                    <path d="M25 66 L25 38 A35 35 0 0 1 95 38 L95 66" />
-                    <path d="M60 26 L69 38 L60 50 L51 38 Z" style="fill: var(--panel-ink); stroke: none;" />
-                    <line x1="12" y1="66" x2="108" y2="66" />
-                  </svg>
-                  <p class="elm-word">برنامج عطاء</p>
-                </div>
-              </div>
-              <figcaption>
-                <span class="work-tag">مشروع ناشئ — هذه السنة <span class="yr ltr">2026</span></span>
-                <h3>برنامج عطاء</h3>
-                <p>أحدث مشاريعي الناشئة، جاء هذه السنة 2026، وهو برنامج أمتلكه وأطوّره بهوية تحمل اسم «برنامج عطاء».</p>
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
