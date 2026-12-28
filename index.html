@@ -1,661 +1,309 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="الموقع الشخصي لريناد محمد — إدارة أعمال وصاحبة مشاريع ناشئة، باهتمام بالتجارة الإلكترونية وتطوير الأعمال." />
-    <link rel="icon" href="data:," />
-    <title>Renad Mohammed — Business Administration</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #ffffff;
-        --ink: #121212;
-        --muted: #5f5f5f;
-        --faint: #8a8a8a;
-        --line: #dedbd4;
-        --btn-bg: #121212;
-        --btn-ink: #ffffff;
-        --card-bg: #ffffff;
-        --card-ink: #121212;
-        --serif: "Playfair Display", "Times New Roman", serif;
-        --arabic: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0e0e0e;
-          --ink: #f2f0ea;
-          --muted: #b3b0a8;
-          --faint: #8d8a83;
-          --line: #2c2c2a;
-          --btn-bg: #f2f0ea;
-          --btn-ink: #121212;
-        }
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ريناد محمد — إدارة أعمال وصاحبة مشاريع ناشئة، باهتمام بالتجارة الإلكترونية وتطوير الأعمال. الدمام.">
+<link rel="icon" href="data:,">
+<title>renad.pro — معاينة أبسط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#0d0d0d;
+    --muted:#5c5c5c;
+    --faint:#9a9a9a;
+    --line:#d9d9d9;
+    --frame:#111111;
+    --btn-bg:#0d0d0d;
+    --btn-ink:#ffffff;
+    --btn-hover:#2b2b2b;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0a0a;
+      --ink:#f5f5f3;
+      --muted:#b5b5b0;
+      --faint:#7d7d78;
+      --line:#2e2e2c;
+      --frame:#e8e8e4;
+      --btn-bg:#f5f5f3;
+      --btn-ink:#0a0a0a;
+      --btn-hover:#d8d8d2;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .page{
+    min-height:100svh;
+    display:flex;
+    padding:clamp(14px,3vw,34px);
+  }
+  .card{
+    position:relative;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    border:1px solid var(--frame);
+    padding:clamp(20px,4vw,44px) clamp(20px,6vw,72px) clamp(20px,4vw,44px);
+  }
+  /* corner diamonds, from the R card identity */
+  .card::before,.card::after{
+    content:"◆";
+    position:absolute;
+    font-size:9px;
+    line-height:1;
+    color:var(--ink);
+    background:var(--bg);
+    padding:4px;
+  }
+  .card::before{top:-9px;inset-inline-start:22px}
+  .card::after{bottom:-9px;inset-inline-end:22px}
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--arabic);
-        font-weight: 400;
-        line-height: 1.8;
-        -webkit-font-smoothing: antialiased;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-      }
-      ::selection { background: var(--ink); color: var(--bg); }
-      a { color: inherit; }
-      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-      button { font-family: inherit; min-height: 2.75rem; cursor: pointer; }
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    font-size:12px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+  }
+  .topbar .place-top{color:var(--muted);letter-spacing:0;text-transform:none;font-size:13.5px}
+  .topbar .domain{color:var(--muted);letter-spacing:.18em;text-transform:none;direction:ltr}
 
-      .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
-      .ltr { direction: ltr; unicode-bidi: isolate; }
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:clamp(20px,4.5vh,48px) 0 clamp(8px,2vh,20px);
+  }
+  .r{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-weight:300;
+    font-size:clamp(118px,24vw,204px);
+    line-height:.86;
+    margin:0;
+  }
+  .renad{
+    margin:14px 0 0;
+    font-size:clamp(13px,2.4vw,16px);
+    font-weight:500;
+    letter-spacing:.62em;
+    text-indent:.62em;
+    direction:ltr;
+  }
+  .rule{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:min(340px,72vw);
+    margin:clamp(20px,3.5vh,34px) 0;
+    color:var(--ink);
+  }
+  .rule::before,.rule::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .rule span{font-size:8px;line-height:1}
+  h1{
+    margin:0;
+    font-size:clamp(30px,6vw,44px);
+    font-weight:500;
+    line-height:1.35;
+  }
+  .title{
+    margin:10px 0 0;
+    font-size:clamp(11px,2.2vw,13px);
+    letter-spacing:.34em;
+    text-indent:.34em;
+    text-transform:uppercase;
+    color:var(--muted);
+    direction:ltr;
+  }
+  .bio{
+    margin:clamp(16px,3vh,26px) auto 0;
+    max-width:520px;
+    font-size:clamp(16px,2.8vw,18px);
+    font-weight:300;
+    line-height:2;
+    color:var(--muted);
+  }
+  .bio strong{font-weight:500;color:var(--ink)}
+  .place{
+    margin:18px 0 0;
+    font-size:14px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .place .sep{color:var(--faint);font-size:9px}
+  .place .en{letter-spacing:.22em;text-transform:uppercase;font-size:11px;direction:ltr}
 
-      /* ---------- header ---------- */
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-      }
-      .header-in {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        min-height: 4rem;
-      }
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.65rem;
-        text-decoration: none;
-        min-height: 2.75rem;
-      }
-      .brand-r {
-        font-family: var(--serif);
-        font-size: 1.7rem;
-        line-height: 1;
-        font-weight: 500;
-      }
-      .brand-name {
-        font-family: var(--serif);
-        font-size: 1.02rem;
-        letter-spacing: 0.04em;
-      }
-      nav { display: flex; gap: 0.25rem; }
-      nav a {
-        text-decoration: none;
-        font-size: 0.95rem;
-        color: var(--muted);
-        padding: 0.55rem 0.8rem;
-        min-height: 2.75rem;
-        display: inline-flex;
-        align-items: center;
-        transition: color 0.2s ease;
-      }
-      nav a:hover { color: var(--ink); }
+  .actions{
+    margin-top:clamp(24px,4vh,38px);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:48px;
+    padding:12px 30px;
+    border-radius:999px;
+    font:inherit;
+    font-size:15px;
+    font-weight:500;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-primary{background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-bg)}
+  .btn-primary:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .email{
+    margin:16px 0 0;
+    font-size:13.5px;
+    letter-spacing:.06em;
+    color:var(--faint);
+    direction:ltr;
+  }
+  .copied{
+    margin:10px 0 0;
+    min-height:20px;
+    font-size:13px;
+    color:var(--muted);
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .copied.show{opacity:1}
 
-      /* ---------- hero ---------- */
-      .hero { padding: clamp(1.25rem, 4vw, 2.5rem) 0 clamp(3rem, 7vw, 5rem); }
-      .frame {
-        position: relative;
-        border: 1px solid var(--ink);
-        padding: clamp(2.75rem, 7vw, 4.75rem) clamp(1.25rem, 6vw, 4rem);
-        text-align: center;
-      }
-      .frame::before {
-        content: "";
-        position: absolute;
-        inset: 7px;
-        border: 1px solid var(--line);
-        pointer-events: none;
-      }
-      .diamond {
-        position: absolute;
-        width: 9px;
-        height: 9px;
-        background: var(--ink);
-        transform: rotate(45deg);
-        z-index: 1;
-      }
-      .diamond.tl { top: -5px; inset-inline-start: -5px; }
-      .diamond.tr { top: -5px; inset-inline-end: -5px; }
-      .diamond.bl { bottom: -5px; inset-inline-start: -5px; }
-      .diamond.br { bottom: -5px; inset-inline-end: -5px; }
+  footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:12px;
+    color:var(--faint);
+  }
+  footer .site{direction:ltr;letter-spacing:.14em}
+  footer .role{letter-spacing:.02em}
 
-      .mark { width: clamp(170px, 34vw, 230px); height: auto; display: block; margin: 0 auto; }
-      .mark .mark-r {
-        font-family: var(--serif);
-        font-size: 148px;
-        font-weight: 500;
-        fill: var(--ink);
-      }
-      .mark .mark-curved {
-        font-family: var(--serif);
-        font-size: 19px;
-        letter-spacing: 7px;
-        fill: var(--ink);
-      }
-      .mark .mark-dot { fill: var(--ink); }
-
-      h1 {
-        font-family: var(--serif);
-        font-weight: 500;
-        font-size: clamp(2.3rem, 7vw, 3.9rem);
-        line-height: 1.15;
-        margin: 0.4rem 0 0.35rem;
-        letter-spacing: 0.01em;
-      }
-      .title {
-        font-family: var(--serif);
-        text-transform: uppercase;
-        letter-spacing: 0.42em;
-        text-indent: 0.42em;
-        font-size: clamp(0.78rem, 2.6vw, 0.95rem);
-        color: var(--muted);
-        margin: 0;
-      }
-      .divider {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.9rem;
-        margin: 1.9rem auto 1.6rem;
-        max-width: 320px;
-      }
-      .divider::before,
-      .divider::after {
-        content: "";
-        height: 1px;
-        flex: 1;
-        background: var(--line);
-      }
-      .divider span {
-        width: 8px;
-        height: 8px;
-        background: var(--ink);
-        transform: rotate(45deg);
-        flex: none;
-      }
-      .hero-intro {
-        max-width: 34rem;
-        margin: 0 auto;
-        font-size: clamp(1.05rem, 3vw, 1.2rem);
-        font-weight: 300;
-        color: var(--muted);
-        line-height: 1.95;
-      }
-      .hero-intro strong { color: var(--ink); font-weight: 500; }
-      .hero-place {
-        margin: 1.1rem 0 0;
-        font-size: 0.95rem;
-        color: var(--faint);
-      }
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.8rem;
-        margin-top: 2.1rem;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.55rem;
-        min-height: 3rem;
-        padding: 0.65rem 1.9rem;
-        border: 1px solid var(--ink);
-        text-decoration: none;
-        font-size: 1rem;
-        font-weight: 500;
-        transition: background 0.2s ease, color 0.2s ease;
-      }
-      .btn svg {
-        width: 18px;
-        height: 18px;
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .btn-solid { background: var(--btn-bg); color: var(--btn-ink); }
-      .btn-solid:hover { background: transparent; color: var(--ink); }
-      .btn-ghost { background: transparent; color: var(--ink); }
-      .btn-ghost:hover { background: var(--btn-bg); color: var(--btn-ink); }
-
-      /* ---------- sections ---------- */
-      section { padding: clamp(3rem, 8vw, 5rem) 0; }
-      section + section { border-top: 1px solid var(--line); }
-      .sec-head {
-        display: flex;
-        align-items: baseline;
-        gap: 1.1rem;
-        margin-bottom: clamp(1.8rem, 5vw, 2.8rem);
-      }
-      .sec-num {
-        font-family: var(--serif);
-        font-style: italic;
-        color: var(--faint);
-        font-size: 1rem;
-      }
-      h2 {
-        font-size: clamp(1.7rem, 5vw, 2.4rem);
-        font-weight: 600;
-        line-height: 1.35;
-        margin: 0;
-      }
-      .sec-head .rule { flex: 1; height: 1px; background: var(--line); align-self: center; }
-
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 1fr;
-        gap: clamp(2rem, 6vw, 4.5rem);
-        align-items: start;
-      }
-      .about-lead {
-        font-size: clamp(1.45rem, 4.4vw, 2.05rem);
-        font-weight: 300;
-        line-height: 1.75;
-        margin: 0;
-      }
-      .about-lead strong { font-weight: 600; }
-      .about-body { color: var(--muted); font-size: 1.05rem; }
-      .about-body p { margin: 0 0 1.1rem; }
-      .about-body p:last-child { margin-bottom: 0; }
-      .facts { margin-top: 2rem; border-top: 1px solid var(--line); }
-      .fact {
-        display: flex;
-        justify-content: space-between;
-        gap: 1.5rem;
-        padding: 0.85rem 0;
-        border-bottom: 1px solid var(--line);
-        font-size: 1rem;
-      }
-      .fact dt { color: var(--faint); flex: none; }
-      .fact dd { margin: 0; font-weight: 500; text-align: end; }
-
-      .interests { border-top: 1px solid var(--line); }
-      .interest {
-        display: grid;
-        grid-template-columns: 4rem 1fr 1.4fr;
-        gap: 1.5rem;
-        align-items: baseline;
-        padding: 1.6rem 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .interest .n {
-        font-family: var(--serif);
-        font-style: italic;
-        font-size: 1.3rem;
-        color: var(--faint);
-      }
-      .interest h3 { margin: 0; font-size: 1.35rem; font-weight: 600; }
-      .interest p { margin: 0; color: var(--muted); }
-
-      /* ---------- projects ---------- */
-      .works-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(1.5rem, 4vw, 2.5rem);
-      }
-      .work { margin: 0; }
-      .work.feature { grid-column: 1 / -1; }
-      .work-visual {
-        position: relative;
-        aspect-ratio: 4 / 3;
-        border: 1px solid var(--line);
-        overflow: hidden;
-        display: grid;
-        place-items: center;
-        text-align: center;
-      }
-      .work.feature .work-visual { aspect-ratio: 21 / 10; }
-      .work figcaption { padding-top: 1.05rem; }
-      .work h3 { margin: 0 0 0.2rem; font-size: 1.22rem; font-weight: 600; }
-      .work h3 .en { font-family: var(--serif); font-weight: 500; }
-      .work figcaption p { margin: 0; color: var(--muted); font-size: 0.99rem; max-width: 36rem; }
-      .work-tag {
-        font-size: 0.82rem;
-        color: var(--faint);
-        letter-spacing: 0.06em;
-      }
-
-      /* R card visual — always the card's own black on white */
-      .v-rcard { background: var(--card-bg); color: var(--card-ink); }
-      .v-rcard .inner-frame {
-        position: absolute;
-        inset: 14px;
-        border: 1px solid var(--card-ink);
-        display: grid;
-        place-items: center;
-      }
-      .v-rcard .inner-frame::before {
-        content: "";
-        position: absolute;
-        inset: 5px;
-        border: 1px solid #d9d6cf;
-      }
-      .v-rcard .d {
-        position: absolute;
-        width: 8px; height: 8px;
-        background: var(--card-ink);
-        transform: rotate(45deg);
-      }
-      .v-rcard .d.t { top: -4px; left: 50%; margin-left: -4px; }
-      .v-rcard .d.b { bottom: -4px; left: 50%; margin-left: -4px; }
-      .v-rcard .d.l { left: -4px; top: 50%; margin-top: -4px; }
-      .v-rcard .d.r { right: -4px; top: 50%; margin-top: -4px; }
-      .v-rcard svg { width: min(240px, 46%); height: auto; }
-      .v-rcard .mark-r { font-family: var(--serif); font-size: 148px; font-weight: 500; fill: var(--card-ink); }
-      .v-rcard .mark-curved { font-family: var(--serif); font-size: 19px; letter-spacing: 7px; fill: var(--card-ink); }
-
-      /* ---------- contact ---------- */
-      .contact { text-align: center; }
-      .contact .sec-head { text-align: start; }
-      .contact-lead {
-        font-size: clamp(1.5rem, 5vw, 2.2rem);
-        font-weight: 300;
-        line-height: 1.7;
-        margin: 0 auto 1.6rem;
-        max-width: 36rem;
-      }
-      .contact-lead strong { font-weight: 600; }
-      .email-link {
-        font-family: var(--serif);
-        font-size: clamp(1.35rem, 5.4vw, 2.1rem);
-        text-decoration: none;
-        border-bottom: 1px solid var(--ink);
-        padding-bottom: 0.15rem;
-        display: inline-block;
-        min-height: 2.75rem;
-        transition: opacity 0.2s ease;
-        word-break: break-all;
-      }
-      .email-link:hover { opacity: 0.65; }
-      .contact-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 0.8rem;
-        margin-top: 1.9rem;
-      }
-      .copy-btn {
-        background: transparent;
-        border: 1px solid var(--line);
-        color: var(--muted);
-        padding: 0.55rem 1.4rem;
-        font-size: 0.95rem;
-        transition: border-color 0.2s ease, color 0.2s ease;
-      }
-      .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
-      .contact-place { color: var(--faint); margin: 1.6rem 0 0; font-size: 0.97rem; }
-
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 1.8rem 0 2.4rem;
-      }
-      .footer-in {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.6rem 2rem;
-        font-size: 0.9rem;
-        color: var(--faint);
-      }
-      .footer-in .en { font-family: var(--serif); letter-spacing: 0.03em; }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-      }
-
-      @media (max-width: 760px) {
-        .about-grid { grid-template-columns: 1fr; }
-        .works-grid { grid-template-columns: 1fr; }
-        .work.feature .work-visual { aspect-ratio: 4 / 3; }
-        .interest { grid-template-columns: 2.6rem 1fr; }
-        .interest p { grid-column: 2; }
-        .brand-name { display: none; }
-        nav a { padding-inline: 0.55rem; }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="wrap header-in">
-        <a class="brand" href="#top" aria-label="Renad Mohammed — البداية">
-          <span class="brand-r ltr" aria-hidden="true">R</span>
-          <span class="brand-name ltr">Renad Mohammed</span>
-        </a>
-        <nav aria-label="أقسام الموقع">
-          <a href="#about">نبذة</a>
-          <a href="#interests">اهتمامات</a>
-          <a href="#identity">هويتي</a>
-          <a href="#contact">تواصل</a>
-        </nav>
-      </div>
+  @media (max-width:520px){
+    .page{padding:12px}
+    .card{padding:20px 18px 18px}
+    .topbar{font-size:11px;letter-spacing:.24em}
+    .actions{flex-direction:column;width:min(320px,100%)}
+    .btn{width:100%}
+    footer{flex-direction:column;align-items:center;gap:6px;text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .btn,.copied{transition:none}
+  }
+  @media print{
+    .actions,.copied{display:none}
+    .page{min-height:auto;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+    <header class="topbar">
+      <span class="place-top">الدمام · Dammam</span>
+      <span class="domain">renad.pro</span>
     </header>
 
-    <main id="top">
-      <!-- hero -->
-      <div class="hero">
-        <div class="wrap">
-          <div class="frame">
-            <span class="diamond tl" aria-hidden="true"></span>
-            <span class="diamond tr" aria-hidden="true"></span>
-            <span class="diamond bl" aria-hidden="true"></span>
-            <span class="diamond br" aria-hidden="true"></span>
+    <main>
+      <p class="r" aria-hidden="true">R</p>
+      <p class="renad" aria-hidden="true">RENAD</p>
 
-            <svg class="mark" viewBox="0 0 240 240" role="img" aria-label="علامة R مع كلمة RENAD منحنية حولها">
-              <defs>
-                <path id="arc-hero" d="M 28,118 A 92,92 0 0 0 212,118" fill="none" />
-              </defs>
-              <text class="mark-r" x="120" y="158" text-anchor="middle">R</text>
-              <text class="mark-curved">
-                <textPath href="#arc-hero" startOffset="50%" text-anchor="middle">RENAD</textPath>
-              </text>
-            </svg>
+      <div class="rule" aria-hidden="true"><span>◆</span></div>
 
-            <h1 class="ltr">Renad Mohammed</h1>
-            <p class="title ltr">Business Administration</p>
+      <h1>ريناد محمد</h1>
+      <p class="title">Business Administration</p>
 
-            <div class="divider" aria-hidden="true"><span></span></div>
+      <p class="bio">صاحبة <strong>مشاريع ناشئة</strong>، باهتمام بالتجارة الإلكترونية وتطوير الأعمال.</p>
 
-            <p class="hero-intro">
-              صاحبة <strong>مشاريع ناشئة</strong> باهتمام بالتجارة الإلكترونية
-              وتطوير الأعمال — وهذا موقعي الشخصي وحضوري المهني.
-            </p>
-            <p class="hero-place">الدمام، المملكة العربية السعودية</p>
 
-            <div class="hero-actions">
-              <a class="btn btn-solid" href="#identity">استعراض هويتي</a>
-              <a class="btn btn-ghost" href="mailto:Drenad22@gmail.com">تواصل عبر البريد</a>
-            </div>
-          </div>
-        </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:Drenad22@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          تواصل بالبريد
+        </a>
+        <button class="btn btn-ghost" type="button" id="copyEmail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          نسخ البريد
+        </button>
       </div>
-
-      <!-- about -->
-      <section id="about">
-        <div class="wrap reveal">
-          <div class="sec-head">
-            <span class="sec-num ltr">01</span>
-            <h2>نبذة</h2>
-            <span class="rule" aria-hidden="true"></span>
-          </div>
-          <div class="about-grid">
-            <p class="about-lead">
-              إدارة أعمال بروحٍ <strong>ريادية</strong> — أبني مشاريع ناشئة
-              وأطوّرها من الفكرة إلى الحضور.
-            </p>
-            <div>
-              <div class="about-body">
-                <p>
-                  أنا ريناد محمد، مجالي إدارة الأعمال ومقيمة في الدمام،
-                  وصاحبة مشاريع ناشئة أمتلكها وأعمل على تطويرها. يدور اهتمامي
-                  المهني حول التجارة الإلكترونية وتطوير الأعمال، وكيف تتحول
-                  الأفكار إلى مشاريع ذات حضورٍ متكامل.
-                </p>
-                <p>
-                  الهوية المعروضة في هذا الموقع هي هويتي الشخصية «R»، تحمل
-                  اسمي وحضوري المهني كصاحبة مشاريع.
-                </p>
-              </div>
-              <dl class="facts">
-                <div class="fact">
-                  <dt>الاسم</dt>
-                  <dd class="ltr">Renad Mohammed</dd>
-                </div>
-                <div class="fact">
-                  <dt>المجال</dt>
-                  <dd class="ltr">Business Administration</dd>
-                </div>
-                <div class="fact">
-                  <dt>الدور</dt>
-                  <dd>صاحبة مشاريع ناشئة</dd>
-                </div>
-                <div class="fact">
-                  <dt>الموقع</dt>
-                  <dd>الدمام، المملكة العربية السعودية</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- interests -->
-      <section id="interests">
-        <div class="wrap reveal">
-          <div class="sec-head">
-            <span class="sec-num ltr">02</span>
-            <h2>اهتمامات مهنية</h2>
-            <span class="rule" aria-hidden="true"></span>
-          </div>
-          <div class="interests">
-            <div class="interest">
-              <span class="n ltr">i.</span>
-              <h3>التجارة الإلكترونية</h3>
-              <p>بناء المتاجر الإلكترونية وتجربة العميل، وما يصنع نمو المبيعات من استراتيجية وتحليل بيانات.</p>
-            </div>
-            <div class="interest">
-              <span class="n ltr">ii.</span>
-              <h3>تطوير الأعمال</h3>
-              <p>إدارة مشاريعي الناشئة وتطويرها، واستراتيجيات المبيعات، وتحويل الأفكار إلى مشاريع قابلة للنمو.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- identity -->
-      <section id="identity">
-        <div class="wrap reveal">
-          <div class="sec-head">
-            <span class="sec-num ltr">03</span>
-            <h2>هويتي الشخصية</h2>
-            <span class="rule" aria-hidden="true"></span>
-          </div>
-          <div class="works-grid">
-            <figure class="work feature">
-              <div class="work-visual v-rcard" role="img" aria-label="هوية R الشخصية بالأبيض والأسود">
-                <div class="inner-frame">
-                  <span class="d t" aria-hidden="true"></span>
-                  <span class="d b" aria-hidden="true"></span>
-                  <span class="d l" aria-hidden="true"></span>
-                  <span class="d r" aria-hidden="true"></span>
-                  <svg viewBox="0 0 240 240" aria-hidden="true">
-                    <defs>
-                      <path id="arc-card" d="M 28,118 A 92,92 0 0 0 212,118" fill="none" />
-                    </defs>
-                    <text class="mark-r" x="120" y="158" text-anchor="middle">R</text>
-                    <text class="mark-curved">
-                      <textPath href="#arc-card" startOffset="50%" text-anchor="middle">RENAD</textPath>
-                    </text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption>
-                <span class="work-tag">هويتي الشخصية</span>
-                <h3>هوية <span class="en ltr">R</span> الشخصية</h3>
-                <p>الهوية التي تحمل اسمي وحضوري المهني كصاحبة مشاريع: حرف R كبير بوصفه علامة، وكلمة RENAD منحنية حوله داخل إطار رفيع بمعيّنات سوداء صغيرة، بالأبيض والأسود.</p>
-              </figcaption>
-            </figure>
-
-          </div>
-        </div>
-      </section>
-
-      <!-- contact -->
-      <section id="contact" class="contact">
-        <div class="wrap reveal">
-          <div class="sec-head">
-            <span class="sec-num ltr">04</span>
-            <h2>تواصل</h2>
-            <span class="rule" aria-hidden="true"></span>
-          </div>
-          <p class="contact-lead">يسعدني التواصل حول <strong>مشاريعي وفرص التعاون</strong> وتطوير الأعمال — راسليني على البريد:</p>
-          <a class="email-link ltr" href="mailto:Drenad22@gmail.com">Drenad22@gmail.com</a>
-          <div class="contact-actions">
-            <a class="btn btn-solid" href="mailto:Drenad22@gmail.com">إرسال رسالة</a>
-            <button class="copy-btn" id="copy-email" type="button">نسخ البريد</button>
-          </div>
-          <p class="contact-place">الدمام، المملكة العربية السعودية</p>
-        </div>
-      </section>
+      <p class="email">Drenad22@gmail.com</p>
+      <p class="copied" id="copied" role="status" aria-live="polite"></p>
     </main>
 
-    <footer>
-      <div class="wrap footer-in">
-        <span class="en ltr">© <span id="year">2026</span> Renad Mohammed — Business Administration</span>
-        <span>صاحبة مشاريع ناشئة — <span class="ltr">renad.pro</span></span>
-      </div>
-    </footer>
+  </div>
+</div>
 
-    <script>
-      (function () {
-        document.getElementById("year").textContent = String(new Date().getFullYear());
-
-        function setupCopy(id, value, label) {
-          var copyBtn = document.getElementById(id);
-          copyBtn.addEventListener("click", function () {
-            function done() {
-              copyBtn.textContent = "تم النسخ ✓";
-              setTimeout(function () { copyBtn.textContent = label; }, 2200);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(value).then(done, function () { fallback(); });
-            } else {
-              fallback();
-            }
-            function fallback() {
-              var ta = document.createElement("textarea");
-              ta.value = value;
-              ta.style.position = "fixed";
-              ta.style.opacity = "0";
-              document.body.appendChild(ta);
-              ta.select();
-              try { document.execCommand("copy"); done(); } catch (e) { /* leave label unchanged */ }
-              document.body.removeChild(ta);
-            }
-          });
-        }
-        setupCopy("copy-email", "Drenad22@gmail.com", "نسخ البريد");
-      })();
-    </script>
-  </body>
+<script>
+(function(){
+  var email = "Drenad22@gmail.com";
+  var btn = document.getElementById("copyEmail");
+  var note = document.getElementById("copied");
+  var timer = null;
+  function show(msg){
+    note.textContent = msg;
+    note.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function(){ note.classList.remove("show"); }, 2600);
+  }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = email;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    show(ok ? "نُسخ البريد الإلكتروني" : email);
+  }
+  btn.addEventListener("click", function(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){
+        show("نُسخ البريد الإلكتروني");
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
 </html>
